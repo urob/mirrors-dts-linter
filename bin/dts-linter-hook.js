@@ -14,9 +14,11 @@ const files = argv.filter(a => !a.startsWith('-'));
 
 if (!files.length) process.exit(0);
 
+// Run the script through the current Node binary: on Windows a .js file
+// cannot be executed directly, so spawning it without `node` fails.
 const result = spawnSync(
-  dtsLinter,
-  [...flags, ...files.flatMap(f => ['--file', f])],
+  process.execPath,
+  [dtsLinter, ...flags, ...files.flatMap(f => ['--file', f])],
   { stdio: ['inherit', quiet ? 'ignore' : 'inherit', 'inherit'] },
 );
 if (result.error) {
