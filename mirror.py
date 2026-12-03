@@ -53,7 +53,7 @@ def main() -> None:
     tag = f"v{latest}" if not latest.startswith("v") else latest
     git("add", "package.json", "README.md")
     git("commit", "-m", f"Mirror {tag}")
-    git("tag", tag)
+    git("tag", "-a", tag, "-m", f"Mirror {tag}")
 
 
 if __name__ == "__main__":

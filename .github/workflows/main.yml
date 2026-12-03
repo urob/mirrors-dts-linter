@@ -32,5 +32,5 @@ jobs:
       - name: Push changes
         run: |
           if git log origin/main..HEAD --oneline | grep -q .; then
-            git push --follow-tags
+            git push --atomic --follow-tags origin HEAD
           fi
