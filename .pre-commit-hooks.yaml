@@ -3,7 +3,7 @@
   description: Auto-format DeviceTree source files
   language: node
   entry: dts-linter --formatFixAll
-  additional_dependencies: ['dts-linter@0.5.3']
+  additional_dependencies: ['dts-linter@0.6.0']
   files: '\.(dts|dtsi|overlay|keymap)$'
 
 - id: dts-lint
@@ -11,5 +11,5 @@
   description: Lint DeviceTree source files
   language: node
   entry: dts-linter --diagnostics
-  additional_dependencies: ['dts-linter@0.5.3']
+  additional_dependencies: ['dts-linter@0.6.0']
   files: '\.(dts|dtsi|overlay|keymap)$'
