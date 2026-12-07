@@ -27,3 +27,4 @@ repos:
         args: [ --insertSpaces, --tabSize=2 ]
 ```
 
+Note that setting `additional_dependencies` for a hook replaces the `dts-linter` version pinned by this repo, so you'll need to list `dts-linter@<version>` there yourself if setting `additional_dependencies`.

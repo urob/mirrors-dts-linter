@@ -1,8 +1,5 @@
 {
   "name": "mirrors-dts-linter",
   "description": "Pre-commit hooks for dts-linter",
-  "version": "0.5.3",
-  "dependencies": {
-    "dts-linter": "0.5.3"
-  }
+  "version": "0.5.3"
 }

@@ -25,13 +25,15 @@ def get_current_version() -> str:
 def update_package_json(version: str) -> None:
     pkg = json.loads(Path("package.json").read_text())
     pkg["version"] = version
-    pkg["dependencies"]["dts-linter"] = version
     Path("package.json").write_text(json.dumps(pkg, indent=2) + "\n")
 
 
-def update_readme(old_version: str, new_version: str) -> None:
-    path = Path("README.md")
-    path.write_text(path.read_text().replace(f"v{old_version}", f"v{new_version}"))
+def replace_in_file(file: str, old: str, new: str) -> None:
+    path = Path(file)
+    text = path.read_text()
+    if old not in text:
+        raise SystemExit(f"{old!r} not found in {file}")
+    path.write_text(text.replace(old, new))
 
 
 def git(*args: str) -> None:
@@ -48,10 +50,11 @@ def main() -> None:
 
     print(f"Updating {current} -> {latest}")
     update_package_json(latest)
-    update_readme(current, latest)
+    replace_in_file("README.md", f"v{current}", f"v{latest}")
+    replace_in_file(".pre-commit-hooks.yaml", f"dts-linter@{current}", f"dts-linter@{latest}")
 
     tag = f"v{latest}" if not latest.startswith("v") else latest
-    git("add", "package.json", "README.md")
+    git("add", "package.json", "README.md", ".pre-commit-hooks.yaml")
     git("commit", "-m", f"Mirror {tag}")
     git("tag", "-a", tag, "-m", f"Mirror {tag}")
 
