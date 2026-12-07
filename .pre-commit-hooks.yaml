@@ -2,12 +2,12 @@
   name: DTS Format
   description: Auto-format DeviceTree source files
   language: node
-  entry: dts-linter-hook --quiet --formatFixAll
+  entry: dts-linter --formatFixAll
   files: '\.(dts|dtsi|overlay|keymap)$'
 
 - id: dts-lint
   name: DTS Lint
   description: Lint DeviceTree source files
   language: node
-  entry: dts-linter-hook --diagnostics
+  entry: dts-linter --diagnostics
   files: '\.(dts|dtsi|overlay|keymap)$'
